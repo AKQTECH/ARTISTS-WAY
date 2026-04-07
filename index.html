@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Artist's Way, April's Way</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%235B7B5E' stroke='%233D5A40' stroke-width='0.8'><path d='M50 92 C50 92 48 65 46 55 C42 40 28 20 15 8 C28 16 40 32 46 48 C44 35 40 20 38 10 C45 22 47 38 48 50 C46 38 40 25 32 15 C42 24 48 40 49 52 Z'/><path d='M50 92 C50 92 52 65 54 55 C58 40 72 20 85 8 C72 16 60 32 54 48 C56 35 60 20 62 10 C55 22 53 38 52 50 C54 38 60 25 68 15 C58 24 52 40 51 52 Z'/><path d='M50 92 C50 92 49 60 48 50 C46 35 38 15 50 2 C62 15 54 35 52 50 C51 60 50 92 50 92 Z' opacity='0.5'/></g></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #5B7B5E;
+            --sage-light: #8FA98F;
+            --sage-pale: #D4E4D4;
+            --sage-mist: #E2EDE2;
+            --forest: #3D5A40;
+            --forest-deep: #2C4230;
+            --cream: #FAF6EF;
+            --warm: #F5F0E6;
+            --sand: #E8DDD0;
+            --beige: #EDE6DA;
+            --linen: #F0EBE1;
+            --ink: #2D2D2D;
+            --ink-light: #6B6B6B;
+            --white: #FFFFFF;
+            --gold: #B8934A;
+            --gold-light: #D4B06A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--sage-pale);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── INLINE SVG DECORATIONS ── */
+        .deco-palm {
+            display: inline-block;
+            pointer-events: none;
+        }
+
+        .section-deco {
+            position: absolute;
+            top: -8px;
+            right: -4px;
+            opacity: 0.07;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .section-deco-left {
+            position: absolute;
+            bottom: -4px;
+            left: -4px;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-deco {
+            text-align: center;
+            margin: -4px 0 16px;
+            opacity: 0.12;
+        }
+
+        .divider-leaf {
+            text-align: center;
+            margin: 12px 0;
+            opacity: 0.1;
+        }
+
+        /* ── TITLE SCREEN ── */
+        .title-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(175deg, var(--sage-mist) 0%, var(--sage-pale) 40%, var(--cream) 100%);
+        }
+        .title-screen.hidden { display: none; }
+
+        .title-decoration {
+            position: absolute;
+            pointer-events: none;
+        }
+        .title-decoration.top-left { top: -30px; left: -50px; opacity: 0.18; transform: rotate(-25deg); }
+        .title-decoration.top-right { top: 20px; right: -40px; opacity: 0.14; transform: rotate(20deg) scaleX(-1); }
+        .title-decoration.bottom-left { bottom: 40px; left: -30px; opacity: 0.16; transform: rotate(10deg); }
+        .title-decoration.bottom-right { bottom: -20px; right: -40px; opacity: 0.13; transform: rotate(-15deg) scaleX(-1); }
+        .title-decoration.mid-left { top: 35%; left: -20px; opacity: 0.09; transform: rotate(5deg); }
+        .title-decoration.mid-right { top: 40%; right: -10px; opacity: 0.08; transform: rotate(-10deg) scaleX(-1); }
+
+        .title-screen h1 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 42px;
+            color: var(--forest);
+            margin-bottom: 8px;
+            font-weight: 400;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+        }
+        .title-screen .subtitle {
+            font-size: 14px;
+            color: var(--sage);
+            letter-spacing: 0.15em;
+            text-transform: lowercase;
+            margin-bottom: 40px;
+            position: relative; z-index: 1;
+        }
+        .day-counter {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--sage);
+            line-height: 1;
+            margin-bottom: 8px;
+            position: relative; z-index: 1;
+        }
+        .day-counter-label {
+            font-size: 12px;
+            color: var(--ink-light);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 48px;
+            position: relative; z-index: 1;
+        }
+        .btn-begin {
+            background: var(--forest);
+            color: var(--cream);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 40px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.03em;
+            position: relative; z-index: 1;
+        }
+        .btn-begin:hover { background: var(--forest-deep); }
+        .btn-begin:active { transform: scale(0.97); }
+
+        /* ── MAIN CONTENT ── */
+        #mainContent { flex: 1; padding-bottom: 80px; }
+        #mainContent.hidden { display: none; }
+
+        .page { display: none; padding: 24px 20px; max-width: 600px; margin: 0 auto; }
+        .page.active { display: block; }
+
+        .page h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 28px;
+            color: var(--forest);
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--sand);
+            position: relative;
+            overflow: hidden;
+        }
+        .section > * { position: relative; z-index: 1; }
+
+        .protection-section {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--sand);
+            position: relative;
+            overflow: hidden;
+        }
+        .protection-section > * { position: relative; z-index: 1; }
+
+        .settings-section {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--sand);
+        }
+        .settings-section h3 { margin-bottom: 16px; }
+
+        .section-label { font-size: 14px; color: var(--ink); line-height: 1.5; margin-bottom: 12px; }
+        .small-text { font-size: 12px; color: var(--ink-light); margin-bottom: 8px; }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--forest);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        /* ── FORM ELEMENTS ── */
+        textarea, input[type="text"], input[type="date"], input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--sage-mist);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: var(--ink);
+            background: var(--white);
+            outline: none;
+            transition: border-color 0.2s;
+            resize: none;
+        }
+        textarea:focus, input[type="text"]:focus, input[type="date"]:focus, input[type="password"]:focus {
+            border-color: var(--sage);
+        }
+        textarea.auto-grow { min-height: 80px; overflow: hidden; }
+
+        /* ── BUTTONS ── */
+        .btn-primary {
+            background: var(--sage);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary:hover { background: var(--forest); }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-secondary {
+            background: transparent;
+            color: var(--sage);
+            border: 1.5px solid var(--sage);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: var(--sage-mist); }
+        .btn-small { padding: 8px 16px; font-size: 13px; }
+        .btn-copy {
+            background: var(--warm);
+            color: var(--ink);
+            border: 1px solid var(--sand);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-copy:hover { background: var(--sand); }
+        .test-btn {
+            background: var(--warm);
+            color: var(--ink);
+            border: 1px solid var(--sand);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.15s;
+        }
+        .test-btn:hover { background: var(--sand); }
+
+        /* ── CHECKBOX ── */
+        .checkbox-section { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .checkbox-circle {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 2px solid var(--sage);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s;
+            flex-shrink: 0; font-size: 16px; color: var(--white);
+        }
+        .checkbox-circle.checked { background: var(--sage); }
+        .checkbox-label { font-size: 15px; color: var(--ink); font-weight: 500; }
+
+        /* ── AFFIRMATION BOX ── */
+        .affirmation-box {
+            background: var(--sage-mist);
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--sage-pale);
+        }
+        .affirmation-box > * { position: relative; z-index: 1; }
+        .affirmation-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: var(--forest);
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+        .refresh-btn {
+            background: none;
+            border: none;
+            color: var(--sage);
+            cursor: pointer;
+            font-size: 13px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.15s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .refresh-btn:hover { background: rgba(91,123,94,0.1); }
+
+        /* ── CALENDAR ── */
+        .calendar-nav {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--sand);
+        }
+        .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .calendar-header h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px; color: var(--forest); font-weight: 400;
+        }
+        .cal-arrow {
+            background: none; border: none; font-size: 20px; color: var(--sage);
+            cursor: pointer; padding: 4px 10px; border-radius: 8px;
+            transition: background 0.15s; font-weight: 700;
+        }
+        .cal-arrow:hover { background: var(--sage-mist); }
+        .calendar-weekdays { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; margin-bottom: 4px; }
+        .calendar-weekdays span { text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 0; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; }
+        .cal-day {
+            aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--ink);
+            transition: all 0.15s; position: relative; border: none; background: none; font-family: 'DM Sans', sans-serif;
+        }
+        .cal-day:hover { background: var(--sage-mist); }
+        .cal-day.today { border: 2px solid var(--sage); font-weight: 700; }
+        .cal-day.selected { background: var(--sage); color: var(--white); }
+        .cal-day.selected.today { border-color: var(--forest); }
+        .cal-day.other-month { color: var(--sand); }
+        .cal-day .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); position: absolute; bottom: 4px; }
+        .cal-day.selected .dot { background: var(--gold-light); }
+
+        /* ── WEEK DROPDOWN ── */
+        .week-dropdown-wrap {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--sand);
+        }
+        .week-dropdown-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-light);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+        .week-dropdown {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--sage-mist);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--forest);
+            background: var(--white);
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B7B5E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+        .week-dropdown:focus { border-color: var(--sage); }
+
+        /* ── NUMBER SELECTOR & TOGGLES ── */
+        .number-selector { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .number-btn {
+            width: 38px; height: 38px; border-radius: 10px;
+            border: 1.5px solid var(--sage-mist); background: var(--white);
+            font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+            color: var(--ink); cursor: pointer; transition: all 0.15s;
+        }
+        .number-btn.selected { background: var(--sage); color: var(--white); border-color: var(--sage); }
+        .toggle-btn {
+            padding: 8px 20px; border-radius: 10px;
+            border: 1.5px solid var(--sage-mist); background: var(--white);
+            font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+            color: var(--ink); cursor: pointer; transition: all 0.15s;
+        }
+        .toggle-btn.selected { background: var(--sage); color: var(--white); border-color: var(--sage); }
+
+        /* ── EXERCISE STEPS ── */
+        .step { border-left: 3px solid var(--sage-light); padding: 16px 0 16px 20px; margin-bottom: 16px; }
+        .step-label { font-size: 14px; color: var(--ink); line-height: 1.5; margin-bottom: 8px; }
+        .step-closing {
+            font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: 18px; color: var(--forest); text-align: center;
+            padding: 24px 16px; margin-top: 16px; animation: fadeIn 0.6s ease-out;
+        }
+
+        /* ── WORRY DUMP ── */
+        .timer-small { text-align: center; font-family: 'Playfair Display', serif; font-size: 28px; color: var(--sage); margin-bottom: 12px; }
+        .dissolving { animation: dissolve 0.5s ease-out forwards; }
+        .confirmation-message { font-family: 'Playfair Display', serif; font-style: italic; color: var(--sage); text-align: center; animation: fadeIn 0.6s ease-out; }
+
+        /* ── AI REWRITER ── */
+        .rewrite-result { background: var(--sage-mist); border-radius: 12px; padding: 20px; margin-top: 16px; }
+        .rewrite-result p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--forest); line-height: 1.4; margin-bottom: 12px; }
+        .rewrite-loading { text-align: center; color: var(--sage); font-size: 14px; padding: 16px; }
+
+        /* ── AFFIRMATION LOG ── */
+        .affirmations-log { max-height: 300px; overflow-y: auto; }
+        .aff-log-item { padding: 12px 0; border-bottom: 1px solid var(--sage-mist); font-size: 14px; color: var(--ink); }
+        .aff-log-item:last-child { border-bottom: none; }
+        .aff-log-date { font-size: 11px; color: var(--ink-light); margin-top: 4px; }
+
+        /* ── SETTINGS ── */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+        .form-group .help-text { font-size: 12px; color: var(--ink-light); margin-top: 6px; line-height: 1.4; }
+
+        /* ── COMPLETION ── */
+        .completion-message { text-align: center; padding: 24px; animation: fadeIn 0.6s ease-out; }
+        .completion-message p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: var(--forest); }
+
+        /* ── BOTTOM NAV ── */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--cream);
+            border-top: 1px solid var(--sand);
+            display: flex; justify-content: space-around;
+            padding: 8px 0 env(safe-area-inset-bottom, 8px);
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            padding: 8px 12px; cursor: pointer; border-radius: 10px;
+            transition: all 0.15s; border: none; background: none; font-family: 'DM Sans', sans-serif;
+        }
+        .nav-item .nav-icon { width: 24px; height: 24px; }
+        .nav-item .nav-label { font-size: 10px; font-weight: 600; color: var(--ink-light); letter-spacing: 0.03em; }
+        .nav-item.active .nav-label { color: var(--forest); }
+        .nav-item.active .nav-icon path,
+        .nav-item.active .nav-icon circle,
+        .nav-item.active .nav-icon line,
+        .nav-item.active .nav-icon polyline,
+        .nav-item.active .nav-icon rect { stroke: var(--forest); }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+            background: var(--ink); color: var(--white);
+            padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 500;
+            z-index: 200; animation: fadeIn 0.3s ease-out;
+        }
+        .toast.fade-out { animation: fadeOut 0.3s ease-out forwards; }
+
+        .hidden { display: none !important; }
+
+        .gold-shimmer { animation: goldShimmer 0.8s ease-out; }
+        .petal { position: fixed; pointer-events: none; z-index: 300; font-size: 10px; color: var(--sage); }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes dissolve { to { opacity: 0; transform: scale(0.95); } }
+        @keyframes goldShimmer { 0% { box-shadow: 0 0 0 0 rgba(184,147,74,0.4); } 50% { box-shadow: 0 0 20px 4px rgba(184,147,74,0.3); } 100% { box-shadow: none; } }
+        @keyframes bloomPetal { 0% { opacity: 1; transform: translate(0,0) scale(0.5); } 100% { opacity: 0; transform: translate(var(--tx),var(--ty)) scale(1.2); } }
+
+        @media (min-width: 640px) {
+            .page { padding: 32px; }
+            .title-screen h1 { font-size: 54px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TITLE SCREEN -->
+        <div class="title-screen" id="titleScreen">
+            <!-- Big palm fronds -->
+            <div class="title-decoration top-left">
+                <svg width="220" height="320" viewBox="0 0 220 320" fill="none">
+                    <path d="M110 310 C110 310 105 220 85 160 C60 85 20 35 5 8 C30 25 70 80 88 140 C80 95 70 50 55 20 C78 50 88 100 92 145 C100 100 120 60 155 30 C130 65 112 105 106 155 C115 120 138 85 170 60 C145 90 122 125 112 165 Z" stroke="#5B7B5E" stroke-width="1.8" fill="none"/>
+                    <path d="M85 290 C85 290 80 220 65 170 C45 110 18 65 5 45 C22 55 48 100 62 145 C55 110 50 75 42 50 C56 72 62 108 65 140 C75 108 92 78 118 55 C98 78 82 108 76 140 Z" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                </svg>
+            </div>
+            <div class="title-decoration top-right">
+                <svg width="200" height="280" viewBox="0 0 200 280" fill="none">
+                    <path d="M100 270 C100 270 95 190 78 135 C55 65 18 25 5 5 C28 18 62 65 78 120 C72 80 65 42 52 18 C70 42 78 82 82 122 C90 85 108 50 140 28 C118 55 102 90 95 130 Z" stroke="#8FA98F" stroke-width="1.5" fill="none"/>
+                    <!-- succulent -->
+                    <ellipse cx="50" cy="240" rx="38" ry="20" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                    <ellipse cx="50" cy="236" rx="28" ry="14" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    <ellipse cx="50" cy="230" rx="18" ry="10" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    <ellipse cx="50" cy="224" rx="10" ry="7" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                    <path d="M38 218 C40 208 48 198 54 192 C56 200 52 212 48 222" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                    <path d="M58 215 C64 206 72 200 78 196 C74 206 66 216 58 222" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                    <path d="M42 220 C36 212 28 208 22 206 C28 214 36 220 44 224" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                </svg>
+            </div>
+            <div class="title-decoration bottom-left">
+                <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
+                    <!-- big succulent -->
+                    <ellipse cx="90" cy="130" rx="68" ry="36" stroke="#5B7B5E" stroke-width="1.5" fill="none"/>
+                    <ellipse cx="90" cy="124" rx="52" ry="26" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                    <ellipse cx="90" cy="116" rx="36" ry="18" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    <ellipse cx="90" cy="108" rx="22" ry="12" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                    <ellipse cx="90" cy="100" rx="10" ry="6" stroke="#5B7B5E" stroke-width="0.6" fill="none"/>
+                    <!-- petals -->
+                    <path d="M70 90 C72 75 82 60 92 50 C96 65 90 80 84 94" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    <path d="M105 88 C114 74 126 66 138 60 C132 74 120 86 108 96" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    <path d="M72 96 C60 84 48 78 36 74 C46 86 60 94 74 100" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    <path d="M90 92 C90 76 92 58 96 42 C98 58 96 76 94 92" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                    <path d="M112 92 C122 78 136 70 148 66 C140 78 126 90 114 98" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                    <path d="M68 100 C54 90 40 86 28 84 C38 94 54 100 68 104" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                </svg>
+            </div>
+            <div class="title-decoration bottom-right">
+                <svg width="200" height="280" viewBox="0 0 200 280" fill="none">
+                    <path d="M100 270 C100 270 95 180 80 130 C58 60 22 22 5 5 C28 18 60 65 76 120 C70 78 64 40 50 15 C68 40 76 85 80 125 C88 85 108 48 145 25 C120 52 102 92 96 135 C108 100 130 70 165 48 C140 72 118 108 108 150 Z" stroke="#5B7B5E" stroke-width="1.8" fill="none"/>
+                </svg>
+            </div>
+            <div class="title-decoration mid-left">
+                <svg width="120" height="160" viewBox="0 0 120 160" fill="none">
+                    <!-- small hanging leaves -->
+                    <path d="M60 10 C60 10 40 35 30 60 C25 80 28 100 35 120 C35 100 38 80 45 65 C50 50 60 30 60 10 Z" stroke="#8FA98F" stroke-width="1" fill="none"/>
+                    <path d="M70 5 C70 5 85 30 95 55 C100 72 98 92 92 110 C92 90 88 72 82 58 C76 44 70 25 70 5 Z" stroke="#8FA98F" stroke-width="1" fill="none"/>
+                    <path d="M55 40 C55 40 38 58 28 80 C22 95 25 110 30 125" stroke="#8FA98F" stroke-width="0.8" fill="none"/>
+                </svg>
+            </div>
+            <div class="title-decoration mid-right">
+                <svg width="100" height="120" viewBox="0 0 100 120" fill="none">
+                    <!-- tiny succulent -->
+                    <ellipse cx="50" cy="80" rx="35" ry="18" stroke="#8FA98F" stroke-width="1" fill="none"/>
+                    <ellipse cx="50" cy="75" rx="24" ry="12" stroke="#8FA98F" stroke-width="0.8" fill="none"/>
+                    <ellipse cx="50" cy="70" rx="14" ry="8" stroke="#8FA98F" stroke-width="0.6" fill="none"/>
+                    <path d="M42 62 C44 52 50 44 54 38 C56 48 52 58 48 66" stroke="#8FA98F" stroke-width="0.6" fill="none"/>
+                    <path d="M56 60 C62 52 68 48 74 44 C70 54 62 62 56 68" stroke="#8FA98F" stroke-width="0.6" fill="none"/>
+                </svg>
+            </div>
+
+            <div id="dayCounter" class="day-counter">1</div>
+            <div class="day-counter-label">days of practice</div>
+            <h1>The Artist's Way,<br>April's Way</h1>
+            <p class="subtitle">a creative practice for the work and the life</p>
+            <button class="btn-begin" onclick="beginPractice()">Begin today's practice</button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div id="mainContent" class="hidden">
+            <div id="currentDate" style="text-align: center; padding: 16px 20px 0; font-size: 13px; color: var(--forest); letter-spacing: 0.05em;"></div>
+
+            <!-- PAGE: DAILY OPEN -->
+            <div class="page active" id="dailyOpenPage">
+                <h2>Daily Open</h2>
+                <!-- palm divider -->
+                <div class="page-deco">
+                    <svg width="120" height="28" viewBox="0 0 120 28" fill="none">
+                        <path d="M60 26 C60 26 58 16 52 10 C46 4 36 2 28 2 C38 5 46 10 52 18" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                        <path d="M60 26 C60 26 62 16 68 10 C74 4 84 2 92 2 C82 5 74 10 68 18" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                        <line x1="60" y1="26" x2="60" y2="14" stroke="#5B7B5E" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <!-- CALENDAR NAVIGATOR -->
+                <div class="calendar-nav">
+                    <div class="calendar-header">
+                        <button class="cal-arrow" onclick="calPrevMonth()">&larr;</button>
+                        <h4 id="calMonthLabel"></h4>
+                        <button class="cal-arrow" onclick="calNextMonth()">&rarr;</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                    </div>
+                    <div class="calendar-grid" id="calGrid"></div>
+                </div>
+
+                <!-- MORNING PAGE -->
+                <div class="section">
+                    <svg class="section-deco" width="90" height="90" viewBox="0 0 90 90" fill="none">
+                        <path d="M70 85 C70 85 65 55 50 35 C38 20 18 10 5 5 C18 12 35 28 45 45 C40 30 32 18 22 10 C35 18 45 35 50 50 Z" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                    </svg>
+                    <div class="checkbox-section">
+                        <div class="checkbox-circle" id="morningPageCheckbox" onclick="toggleMorningPage()">
+                            <span id="morningPageIcon"></span>
+                        </div>
+                        <p class="checkbox-label">I opened the channel.</p>
+                    </div>
+                    <div class="section-label"><span id="morningPromptText"></span></div>
+                    <div style="margin-bottom: 12px;">
+                        <button class="refresh-btn" onclick="rotateMorningPrompt()">different prompt</button>
+                    </div>
+                    <p class="small-text">Try this one before you skip it.</p>
+                    <textarea id="morningPageContent" class="auto-grow" placeholder="Start writing..."></textarea>
+                </div>
+
+                <!-- AFFIRMATION -->
+                <div class="affirmation-box">
+                    <svg class="section-deco" width="80" height="80" viewBox="0 0 80 80" fill="none" style="opacity: 0.06;">
+                        <ellipse cx="40" cy="55" rx="32" ry="16" stroke="#3D5A40" stroke-width="1" fill="none"/>
+                        <ellipse cx="40" cy="50" rx="22" ry="11" stroke="#3D5A40" stroke-width="0.8" fill="none"/>
+                        <ellipse cx="40" cy="45" rx="13" ry="7" stroke="#3D5A40" stroke-width="0.6" fill="none"/>
+                        <path d="M34 38 C35 30 40 22 44 18 C45 26 42 34 38 42" stroke="#3D5A40" stroke-width="0.6" fill="none"/>
+                        <path d="M46 36 C50 28 56 24 60 22 C58 30 52 38 46 42" stroke="#3D5A40" stroke-width="0.6" fill="none"/>
+                    </svg>
+                    <p id="affirmationDisplay" class="affirmation-text"></p>
+                    <div style="margin-bottom: 12px;">
+                        <button class="refresh-btn" onclick="rotateAffirmation()">different affirmation</button>
+                    </div>
+                    <button class="btn-secondary btn-small" onclick="receiveAffirmation()">
+                        <span id="affirmationBtnText">I receive this</span>
+                    </button>
+                </div>
+
+                <!-- WRITING INTENTION -->
+                <div class="section">
+                    <svg class="section-deco-left" width="70" height="70" viewBox="0 0 70 70" fill="none">
+                        <path d="M5 5 C5 5 15 25 25 38 C35 50 50 58 65 62 C50 56 38 45 28 32 C22 22 15 12 5 5 Z" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    </svg>
+                    <p class="section-label">Name the one scene, beat, or moment you are writing toward today. Be specific -- not "work on act two" but "the moment Ethan decides not to cut the footage."</p>
+                    <input type="text" id="writingIntention" placeholder="The moment where..." />
+                </div>
+
+                <div style="text-align: center; margin: 24px 0;">
+                    <button class="btn-primary" id="sendDailyNotionBtn" onclick="syncDailyToNotion()" style="display: none;">Sync to Notion</button>
+                </div>
+
+                <div id="completionMessage" class="completion-message hidden">
+                    <p>The channel is open. Go write.</p>
+                </div>
+            </div>
+
+            <!-- PAGE: WEEKLY FILL -->
+            <div class="page" id="weeklyFillPage">
+                <h2>Weekly Fill</h2>
+                <div class="page-deco">
+                    <svg width="140" height="32" viewBox="0 0 140 32" fill="none">
+                        <path d="M70 30 C70 30 66 18 56 10 C46 4 32 2 18 2 C32 6 44 12 54 22" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                        <path d="M70 30 C70 30 74 18 84 10 C94 4 108 2 122 2 C108 6 96 12 86 22" stroke="#5B7B5E" stroke-width="1.2" fill="none"/>
+                        <path d="M70 30 C70 30 68 18 62 8 C64 18 66 26 70 30 Z" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                        <path d="M70 30 C70 30 72 18 78 8 C76 18 74 26 70 30 Z" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- WEEK DROPDOWN -->
+                <div class="week-dropdown-wrap">
+                    <div class="week-dropdown-label">Select week</div>
+                    <select class="week-dropdown" id="weekDropdown" onchange="onWeekDropdownChange()"></select>
+                </div>
+
+                <!-- EXERCISE -->
+                <div class="section">
+                    <svg class="section-deco" width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <path d="M60 75 C60 75 55 50 42 32 C30 18 14 8 5 5 C15 10 30 25 40 42 C35 28 28 16 18 8 C30 16 40 32 45 48 Z" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    </svg>
+                    <h3 id="exerciseTitle"></h3>
+                    <div id="stepsContainer"></div>
+                </div>
+
+                <!-- ARTIST DATE -->
+                <div class="section">
+                    <svg class="section-deco-left" width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <ellipse cx="30" cy="40" rx="24" ry="12" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                        <ellipse cx="30" cy="36" rx="16" ry="8" stroke="#5B7B5E" stroke-width="0.6" fill="none"/>
+                        <ellipse cx="30" cy="32" rx="9" ry="5" stroke="#5B7B5E" stroke-width="0.5" fill="none"/>
+                    </svg>
+                    <h3>Artist Date</h3>
+                    <p class="section-label">Cameron says: a weekly solo expedition to explore something that enchants or interests you. Not work. Not with another person. Just you and curiosity.</p>
+                    <p class="small-text" style="margin-top: 12px;">What will you do (or what did you do)?</p>
+                    <textarea id="artistDateWhat" class="auto-grow" placeholder="A solo expedition..."></textarea>
+                    <div id="artistDateField2" style="display: none; margin-top: 16px;">
+                        <p class="small-text">Why does this call to you?</p>
+                        <textarea id="artistDateWhy" class="auto-grow" placeholder="It calls to me because..."></textarea>
+                    </div>
+                </div>
+
+                <!-- WEEKLY CHECK-IN -->
+                <div class="section">
+                    <h3>Weekly Check-In</h3>
+                    <p class="small-text" style="margin-top: 12px;">Morning pages this week</p>
+                    <div class="number-selector" id="morningPagesSelector"></div>
+                    <div id="morningPagesMissedContainer" style="margin-top: 12px;"></div>
+                    <div style="margin-top: 20px;">
+                        <p class="small-text">Did your artist date happen?</p>
+                        <div id="artistDateHappenedContainer" style="display: flex; gap: 8px; margin-top: 8px;"></div>
+                        <div id="artistDateWhatContainer" style="margin-top: 12px;"></div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <p class="section-label">What surfaced in the writing this week that surprised you?</p>
+                        <textarea id="writingSurfaced" class="auto-grow" placeholder="Something I didn't expect..."></textarea>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <p class="section-label">What does your artist need from you this coming week?</p>
+                        <textarea id="artistNeeds" class="auto-grow" placeholder="My artist needs..."></textarea>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 24px 0;">
+                    <button class="btn-primary" id="sendWeeklyNotionBtn" onclick="syncWeeklyToNotion()" style="display: none;">Sync to Notion</button>
+                </div>
+            </div>
+
+            <!-- PAGE: PROTECTION -->
+            <div class="page" id="protectionPage">
+                <h2>Protection</h2>
+                <div class="page-deco">
+                    <svg width="100" height="28" viewBox="0 0 100 28" fill="none">
+                        <ellipse cx="50" cy="18" rx="38" ry="10" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                        <ellipse cx="50" cy="14" rx="26" ry="7" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                        <ellipse cx="50" cy="10" rx="15" ry="5" stroke="#5B7B5E" stroke-width="0.6" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- AI BLURT REWRITER -->
+                <div class="protection-section">
+                    <svg class="section-deco" width="70" height="70" viewBox="0 0 70 70" fill="none">
+                        <path d="M55 65 C55 65 50 42 38 28 C28 16 12 8 5 5 C14 10 28 22 36 38 C32 25 24 14 16 8 C26 14 35 28 40 42 Z" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    </svg>
+                    <h3>The Blurt Rewriter</h3>
+                    <p class="section-label">What did the critic just say? Write the harsh thought exactly as you heard it -- from yourself or from someone else. Then let it be rewritten.</p>
+                    <textarea id="blurtInput" class="auto-grow" placeholder="Write the harsh thing you just heard..."></textarea>
+                    <button class="btn-primary" style="width: 100%; margin-top: 16px;" id="rewriteBtn" onclick="rewriteBlurt()">Rewrite this</button>
+                    <div id="rewriteResult" class="hidden"></div>
+                </div>
+
+                <!-- FIVE-MINUTE WORRY DUMP -->
+                <div class="protection-section">
+                    <h3>The Five-Minute Worry Dump</h3>
+                    <p class="section-label">Write every fear about the project for exactly five minutes. When the timer ends, the text disappears. Not saved. Gone. The fears don't need to be held -- they need to be released.</p>
+                    <div id="worryDumpContainer">
+                        <button class="btn-primary" style="width: 100%; margin-bottom: 16px;" onclick="startWorryDump()">Begin</button>
+                        <div id="worryTimerDisplay" class="timer-small hidden"></div>
+                        <textarea id="worryDumpArea" class="auto-grow hidden" placeholder="Write every fear..."></textarea>
+                        <button class="btn-secondary" id="releaseBtn" style="width: 100%; margin-top: 16px; display: none;" onclick="releaseWorries()">Release</button>
+                    </div>
+                    <p id="worryReleaseMessage" class="confirmation-message hidden" style="margin-top: 16px;">Released. They're smaller now.</p>
+                </div>
+
+                <!-- AFFIRMATION LOG -->
+                <div class="protection-section">
+                    <svg class="section-deco-left" width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <ellipse cx="30" cy="38" rx="22" ry="12" stroke="#5B7B5E" stroke-width="0.8" fill="none"/>
+                        <ellipse cx="30" cy="34" rx="14" ry="8" stroke="#5B7B5E" stroke-width="0.6" fill="none"/>
+                        <ellipse cx="30" cy="30" rx="8" ry="5" stroke="#5B7B5E" stroke-width="0.5" fill="none"/>
+                    </svg>
+                    <h3>Received Affirmations</h3>
+                    <p class="small-text" style="margin-bottom: 12px;">Every affirmation you've received or saved.</p>
+                    <div class="affirmations-log" id="affirmationsLogContainer"></div>
+                    <div style="margin-top: 12px;">
+                        <button class="btn-copy" onclick="copyAffirmationLog()">Copy all</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: SETTINGS -->
+            <div class="page" id="settingsPage">
+                <h2>Settings</h2>
+                <div class="page-deco">
+                    <svg width="80" height="24" viewBox="0 0 80 24" fill="none">
+                        <path d="M40 22 C40 22 38 14 32 8 C26 4 18 2 10 2 C20 5 28 10 34 18" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                        <path d="M40 22 C40 22 42 14 48 8 C54 4 62 2 70 2 C60 5 52 10 46 18" stroke="#5B7B5E" stroke-width="1" fill="none"/>
+                    </svg>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Practice</h3>
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" id="startDateInput" />
+                        <p class="help-text">The day you began this practice. Used for your day counter.</p>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Notion Integration</h3>
+                    <p class="small-text" style="margin-bottom: 16px;">Connect to Notion to sync your daily and weekly entries directly to a database. You'll need an internal integration token and a database ID.</p>
+                    <div class="form-group">
+                        <label>Notion Integration Token</label>
+                        <input type="password" id="notionTokenInput" placeholder="secret_..." />
+                        <p class="help-text">Create an integration at notion.so/my-integrations, then share your database with it.</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Daily Database ID</label>
+                        <input type="text" id="notionDailyDbInput" placeholder="32-character ID from your database URL" />
+                    </div>
+                    <div class="form-group">
+                        <label>Weekly Database ID</label>
+                        <input type="text" id="notionWeeklyDbInput" placeholder="32-character ID from your database URL" />
+                    </div>
+                    <button class="test-btn" onclick="testNotionConnection()">Test connection</button>
+                </div>
+                <div class="settings-section">
+                    <h3>AI Rewriter</h3>
+                    <p class="small-text" style="margin-bottom: 16px;">The Blurt Rewriter uses AI to transform harsh inner-critic thoughts into affirmations. Requires a separate Anthropic API key (pay-per-use, fractions of a cent per rewrite).</p>
+                    <div class="form-group">
+                        <label>Anthropic API Key</label>
+                        <input type="password" id="anthropicKeyInput" placeholder="sk-ant-..." />
+                        <p class="help-text">Get your key at console.anthropic.com. Your key stays in your browser only.</p>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Data</h3>
+                    <button class="btn-primary" style="width: 100%;" onclick="exportData()">Export All Data</button>
+                    <p class="help-text" style="margin-top: 8px;">Downloads a JSON file with all your saved entries.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav" id="bottomNav" style="display: none;">
+            <div class="nav-item active" onclick="switchPage('dailyOpenPage')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#8FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="nav-label">Daily</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('weeklyFillPage')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#8FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span class="nav-label">Weekly</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('protectionPage')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#8FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span class="nav-label">Protection</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('settingsPage')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#8FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span class="nav-label">Settings</span>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // ─── CONSTANTS ───
+        const MORNING_PROMPTS = [
+            "Write about what you're afraid will happen with the writing today.",
+            "Write about what you're protecting yourself from right now.",
+            "Write about the last time you felt completely free making something.",
+            "Write about what you would do if you knew no one would judge it.",
+            "Write about what your father would say about what you're making.",
+            "Write about the version of this project that scares you most.",
+            "Write about what you want that you haven't admitted out loud yet.",
+            "Write about who you're writing this for.",
+            "Write about what you're pretending is fine.",
+            "Write about a time someone told you that you were too much.",
+            "Write about what the work is actually about underneath what it's about.",
+            "Write about what you would make if money was not a variable.",
+            "Write about the feeling you're trying to put on screen.",
+            "Write about what you're most grateful for in your creative life right now."
+        ];
+
+        const AFFIRMATIONS = [
+            "Your creativity heals you and others.",
+            "The work you are doing matters.",
+            "You don't have to earn the right to make this.",
+            "Your artist is a child who needs protection and encouragement.",
+            "There is a creative energy that wants to express itself through you.",
+            "You are allowed to begin before you feel ready.",
+            "The more you listen to your inner voice, the louder it gets.",
+            "Your willingness to create is all that is required.",
+            "Treating yourself like a precious object will make you strong.",
+            "You are not too old, too young, or too anything to make this.",
+            "The universe is not finished with you yet.",
+            "Your vulnerability is your greatest strength on the page.",
+            "Creativity is your birthright. It is not something you must earn.",
+            "Each day's writing is enough. Trust the process.",
+            "You are braver than you believe and more talented than you know.",
+            "What you are making has never existed before. That is enough.",
+            "The well refills when you let yourself rest.",
+            "Your only job today is to show up and be honest on the page.",
+            "The draft does not have to be perfect. It has to be written.",
+            "You are a channel. When you open, the work flows through."
+        ];
+
+        const EXERCISES = [
+            { title: "The Jealousy Map", steps: ["Name someone in your industry whose career makes you feel a sting of jealousy. Don't justify it -- just name them.", "What specifically do they have that you want?", "What does this tell you about your own desire that you haven't been willing to say directly?", "Name one small action you could take this week toward that desire."], closing: "Now you know what you want. That's power." },
+            { title: "The Imaginary Lives", steps: ["If you had five other lives to lead, what would you do in each of them? List all five without thinking too hard.", "Pick the one that surprised you most. What does it give you that your current life doesn't?", "Is there any version of that thing available to you in the life you already have?"], closing: "There are seeds of these lives in the one you're living now." },
+            { title: "The Worry Dump", steps: ["Set a timer for 5 minutes. Write every fear you have about this project -- the ones you haven't said out loud, the ones that wake you up, the ones you're embarrassed by. Don't stop writing until the timer goes off.", "Now release them."], closing: "You named them. They're smaller now.", special: "worry" },
+            { title: "The Synchronicity Log", steps: ["What happened this week that you didn't plan -- a conversation, a coincidence, a moment of unexpected clarity?", "What did it seem to be pointing toward?", "Did you follow it or explain it away?"], closing: "You're paying attention. That's when the magic shows up." },
+            { title: "The Inner Critic", steps: ["Name your inner critic. Give it a specific name -- not 'my inner critic' but an actual name, something slightly ridiculous.", "Write the worst thing it has said to you about the work this week. Quote it directly.", "Now write that exact statement as a positive affirmation. Flip every word.", "Read the affirmation out loud. Tap below to save it to your affirmation log."], closing: "Now that you can see it, it can't hide in your blind spot.", special: "save_affirmation" },
+            { title: "The Champions List", steps: ["Name three people who have genuinely believed in your creative work -- not people who were polite, people who saw you.", "For one of them, write the specific thing they said or did that you have never forgotten.", "Write a one-sentence thank you to that person -- even if you'll never send it."], closing: "These voices are as real as the critic's. Louder, even." },
+            { title: "The Creative Autobiography", steps: ["Go back before the industry had any say in your work. Name the first thing you made that was purely yours -- no audience, no approval needed.", "Describe what it felt like to make it.", "What would you make right now if that feeling was your only guide?"], closing: "That person is still here. You're them right now." },
+            { title: "The Consumption Fast", steps: ["Choose one day this week to create without consuming -- no social media, no TV, no articles, no other people's art. Just your own making.", "What did you make or think about during that time that you wouldn't have otherwise?", "What did you want to reach for that you didn't?"], closing: "The silence has things to tell you." },
+            { title: "The Glee List", steps: ["List 10 things that genuinely delight you -- not things that are good for you, things that make you feel alive and light.", "Which one haven't you done in the longest time?", "Do it before this week ends. Write here when you did it and what it was like."], closing: "Joy is not a reward for working. It's fuel for the work." },
+            { title: "Letter from 8-Year-Old April", steps: ["Think about yourself at 8. What were you like? What did you love? What were you convinced you would do with your life?", "Write a letter from her to you right now. Let her be direct. Let her be a little bossy. She has been waiting a long time to say this.", "What does she most want you to know that you keep forgetting?"], closing: "She's proud of you. She always was." },
+            { title: "Letter from 80-Year-Old April", steps: ["You are 80. The work is done -- the films are made, the stories are told, the life is lived. You are looking back at this exact moment.", "Write a letter from her to you right now. What does she want you to stop worrying about? What does she need you to do this week?", "What does she say about your father?"], closing: "You already know what matters. You've always known." },
+            { title: "The Basic Principles Reflection", steps: ["Read them slowly. Which one is hardest for you to believe right now?\n\n1. Creativity is the natural order of life.\n2. There is an underlying creative energy in all of life.\n3. When we open ourselves to creativity, we open ourselves to the creator's creativity within us.\n4. We are, ourselves, creations. And we are meant to continue creativity.\n5. Creativity is God's gift to us. Using it is our gift back.\n6. The refusal to be creative is self-will and counter to our true nature.\n7. When we open ourselves to exploring our creativity, we open ourselves to God: good orderly direction.\n8. As we open our creative channel to the creator, many gentle but powerful changes are to be expected.\n9. It is safe to open ourselves up to greater and greater creativity.\n10. Our creative dreams and yearnings come from a divine source. As we move toward our dreams, we move toward our divinity.", "Copy that principle here.", "Why is that one hard? What would have to be true for you to believe it?", "Write it as a personal statement -- not Cameron's words, yours."], closing: "The principle you resist most is the one you need most." }
+        ];
+
+        const PROXY_URL = 'https://corsproxy.io/?';
+
+        // ─── STATE ───
+        let selectedDate = new Date();
+        let calViewMonth = new Date();
+        let selectedWeekOffset = 0;
+        let morningPageChecked = false;
+        let affirmationReceived = false;
+        let completionAnimationFired = false;
+        let worryDumpTimer = null;
+        let exerciseStepResponses = [];
+
+        // ─── HELPERS ───
+        function dateKey(d) { return (d instanceof Date ? d : new Date(d)).toISOString().split('T')[0]; }
+        function weekKey(d) {
+            const dd = d instanceof Date ? d : new Date(d);
+            const start = new Date(dd.getFullYear(), 0, 1);
+            return 'aw_weekly_' + dd.getFullYear() + '_W' + Math.floor((dd - start) / 604800000);
+        }
+        function weekNumber(d) {
+            const dd = d instanceof Date ? d : new Date(d);
+            return Math.floor((dd - new Date(dd.getFullYear(), 0, 1)) / 604800000);
+        }
+        function dayOfYear(d) { const dd = d instanceof Date ? d : new Date(d); return Math.floor((dd - new Date(dd.getFullYear(), 0, 0)) / 86400000); }
+        function getWeekDates(offset) {
+            const now = new Date();
+            const c = new Date(now); c.setDate(c.getDate() + offset * 7);
+            const sun = new Date(c); sun.setDate(c.getDate() - c.getDay());
+            const sat = new Date(sun); sat.setDate(sun.getDate() + 6);
+            return { start: sun, end: sat, mid: c };
+        }
+        function fmtShort(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+        function getNotionToken() { return localStorage.getItem('aw_notion_token') || ''; }
+        function getAnthropicKey() { return localStorage.getItem('aw_anthropic_key') || ''; }
+
+        function showToast(msg) {
+            const old = document.querySelector('.toast'); if (old) old.remove();
+            const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => { t.classList.add('fade-out'); setTimeout(() => t.remove(), 300); }, 2500);
+        }
+
+        // ─── INIT ───
+        function init() {
+            initDates();
+            renderCalendar();
+            loadDailyData(selectedDate);
+            populateWeekDropdown();
+            renderWeeklyPage();
+            setupAutoGrow();
+            setupInputSavers();
+            renderSettingsPage();
+            renderAffirmationsLog();
+            checkTitleScreen();
+        }
+
+        function initDates() {
+            const today = new Date();
+            selectedDate = new Date(today);
+            calViewMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+            let startDate = localStorage.getItem('aw_start_date');
+            if (!startDate) { startDate = dateKey(today); localStorage.setItem('aw_start_date', startDate); }
+            document.getElementById('dayCounter').textContent = Math.floor((today - new Date(startDate)) / 86400000) + 1;
+        }
+
+        function checkTitleScreen() {
+            const today = dateKey(new Date());
+            if (!localStorage.getItem('aw_opened_' + today)) {
+                document.getElementById('titleScreen').classList.remove('hidden');
+                document.getElementById('mainContent').classList.add('hidden');
+                document.getElementById('bottomNav').style.display = 'none';
+            } else { hideTitleScreen(); }
+        }
+        function beginPractice() { localStorage.setItem('aw_opened_' + dateKey(new Date()), 'true'); hideTitleScreen(); }
+        function hideTitleScreen() {
+            document.getElementById('titleScreen').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            document.getElementById('bottomNav').style.display = 'flex';
+        }
+
+        // ─── CALENDAR ───
+        function renderCalendar() {
+            const month = calViewMonth.getMonth(), year = calViewMonth.getFullYear();
+            document.getElementById('calMonthLabel').textContent = calViewMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const prevDays = new Date(year, month, 0).getDate();
+            const todayStr = dateKey(new Date()), selectedStr = dateKey(selectedDate);
+            const grid = document.getElementById('calGrid'); grid.innerHTML = '';
+
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const d = prevDays - i, dt = new Date(year, month - 1, d);
+                const btn = document.createElement('button'); btn.className = 'cal-day other-month'; btn.textContent = d;
+                btn.addEventListener('click', () => selectCalDate(dt)); grid.appendChild(btn);
+            }
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dt = new Date(year, month, d), dtStr = dateKey(dt);
+                const btn = document.createElement('button'); btn.className = 'cal-day'; btn.textContent = d;
+                if (dtStr === todayStr) btn.classList.add('today');
+                if (dtStr === selectedStr) btn.classList.add('selected');
+                if (localStorage.getItem('aw_daily_' + dtStr)) { const dot = document.createElement('span'); dot.className = 'dot'; btn.appendChild(dot); }
+                btn.addEventListener('click', () => selectCalDate(dt)); grid.appendChild(btn);
+            }
+            const totalCells = firstDay + daysInMonth;
+            const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+            for (let d = 1; d <= remaining; d++) {
+                const dt = new Date(year, month + 1, d);
+                const btn = document.createElement('button'); btn.className = 'cal-day other-month'; btn.textContent = d;
+                btn.addEventListener('click', () => selectCalDate(dt)); grid.appendChild(btn);
+            }
+        }
+        function selectCalDate(dt) { selectedDate = dt; completionAnimationFired = false; renderCalendar(); loadDailyData(dt); }
+        function calPrevMonth() { calViewMonth.setMonth(calViewMonth.getMonth() - 1); renderCalendar(); }
+        function calNextMonth() { calViewMonth.setMonth(calViewMonth.getMonth() + 1); renderCalendar(); }
+
+        // ─── DAILY OPEN ───
+        function loadDailyData(date) {
+            const key = 'aw_daily_' + dateKey(date);
+            const data = JSON.parse(localStorage.getItem(key) || '{}');
+            const doy = dayOfYear(date);
+            document.getElementById('morningPromptText').textContent = data.promptOverride || MORNING_PROMPTS[doy % MORNING_PROMPTS.length];
+            document.getElementById('affirmationDisplay').textContent = data.affirmationOverride || AFFIRMATIONS[doy % AFFIRMATIONS.length];
+            document.getElementById('morningPageContent').value = data.morningPage || '';
+            document.getElementById('writingIntention').value = data.intention || '';
+            morningPageChecked = data.morningPageChecked || false;
+            affirmationReceived = data.affirmationReceived || false;
+            const cb = document.getElementById('morningPageCheckbox'), icon = document.getElementById('morningPageIcon');
+            if (morningPageChecked) { cb.classList.add('checked'); icon.textContent = String.fromCharCode(10003); }
+            else { cb.classList.remove('checked'); icon.textContent = ''; }
+            document.getElementById('affirmationBtnText').textContent = affirmationReceived ? (String.fromCharCode(10003) + ' Received') : 'I receive this';
+            updateDailyButtonStates();
+            setTimeout(() => { document.querySelectorAll('#dailyOpenPage .auto-grow').forEach(ta => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }); }, 0);
+        }
+        function saveDailyData() {
+            const key = 'aw_daily_' + dateKey(selectedDate);
+            localStorage.setItem(key, JSON.stringify({
+                morningPage: document.getElementById('morningPageContent').value,
+                intention: document.getElementById('writingIntention').value,
+                morningPageChecked, affirmationReceived,
+                promptOverride: document.getElementById('morningPromptText').textContent,
+                affirmationOverride: document.getElementById('affirmationDisplay').textContent
+            }));
+            renderCalendar();
+        }
+        function toggleMorningPage() {
+            morningPageChecked = !morningPageChecked;
+            const cb = document.getElementById('morningPageCheckbox'), icon = document.getElementById('morningPageIcon');
+            if (morningPageChecked) { cb.classList.add('checked'); icon.textContent = String.fromCharCode(10003); }
+            else { cb.classList.remove('checked'); icon.textContent = ''; }
+            saveDailyData(); updateDailyButtonStates(); checkCompletion();
+        }
+        function receiveAffirmation() {
+            affirmationReceived = true;
+            document.getElementById('affirmationBtnText').textContent = String.fromCharCode(10003) + ' Received';
+            addToAffirmationLog(document.getElementById('affirmationDisplay').textContent);
+            saveDailyData(); updateDailyButtonStates(); checkCompletion();
+        }
+        function rotateMorningPrompt() {
+            const cur = document.getElementById('morningPromptText').textContent;
+            const idx = MORNING_PROMPTS.indexOf(cur);
+            document.getElementById('morningPromptText').textContent = MORNING_PROMPTS[(idx + 1) % MORNING_PROMPTS.length];
+            saveDailyData();
+        }
+        function rotateAffirmation() {
+            const cur = document.getElementById('affirmationDisplay').textContent;
+            const idx = AFFIRMATIONS.indexOf(cur);
+            document.getElementById('affirmationDisplay').textContent = AFFIRMATIONS[(idx + 1) % AFFIRMATIONS.length];
+            document.getElementById('affirmationBtnText').textContent = 'I receive this';
+            affirmationReceived = false; saveDailyData();
+        }
+        function updateDailyButtonStates() {
+            const ok = morningPageChecked && document.getElementById('morningPageContent').value.trim().length > 0 && document.getElementById('writingIntention').value.trim().length > 0;
+            document.getElementById('sendDailyNotionBtn').style.display = ok ? 'inline-block' : 'none';
+        }
+        function checkCompletion() {
+            if (completionAnimationFired) return;
+            if (morningPageChecked && affirmationReceived && document.getElementById('morningPageContent').value.trim().length > 0 && document.getElementById('writingIntention').value.trim().length > 0) {
+                completionAnimationFired = true;
+                document.getElementById('completionMessage').classList.remove('hidden');
+                bloomLeaves();
+            }
+        }
+        function bloomLeaves() {
+            const rect = document.getElementById('dailyOpenPage').getBoundingClientRect();
+            const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+            for (let i = 0; i < 10; i++) {
+                const leaf = document.createElement('div'); leaf.className = 'petal';
+                leaf.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 22C12 22 4 16 4 10C4 6 7 2 12 2C17 2 20 6 20 10C20 16 12 22 12 22Z" fill="#5B7B5E" opacity="0.6"/></svg>';
+                const a = (i / 10) * Math.PI * 2, dist = 180;
+                leaf.style.left = cx + 'px'; leaf.style.top = cy + 'px';
+                leaf.style.setProperty('--tx', Math.cos(a) * dist + 'px');
+                leaf.style.setProperty('--ty', Math.sin(a) * dist + 'px');
+                document.body.appendChild(leaf); leaf.offsetHeight;
+                leaf.style.animation = 'bloomPetal 1.2s ease-out forwards';
+                setTimeout(() => leaf.remove(), 1200);
+            }
+        }
+
+        // ─── WEEK DROPDOWN ───
+        function populateWeekDropdown() {
+            const dd = document.getElementById('weekDropdown');
+            dd.innerHTML = '';
+            // Show 4 weeks back and 8 weeks ahead
+            for (let offset = -4; offset <= 8; offset++) {
+                const w = getWeekDates(offset);
+                const wn = weekNumber(w.mid) + 1;
+                const opt = document.createElement('option');
+                opt.value = offset;
+                let label = 'Week ' + wn + '  ·  ' + fmtShort(w.start) + ' - ' + fmtShort(w.end);
+                if (offset === 0) label += '  (this week)';
+                opt.textContent = label;
+                if (offset === selectedWeekOffset) opt.selected = true;
+                dd.appendChild(opt);
+            }
+        }
+        function onWeekDropdownChange() {
+            selectedWeekOffset = parseInt(document.getElementById('weekDropdown').value);
+            renderWeeklyPage();
+        }
+
+        // ─── WEEKLY FILL ───
+        function renderWeeklyPage() { renderWeeklyExercise(); renderWeeklyCheckIn(); }
+        function getSelectedWeekKey() { return weekKey(getWeekDates(selectedWeekOffset).mid); }
+        function getSelectedExerciseIndex() { return weekNumber(getWeekDates(selectedWeekOffset).mid) % EXERCISES.length; }
+
+        function renderWeeklyExercise() {
+            const exercise = EXERCISES[getSelectedExerciseIndex()];
+            document.getElementById('exerciseTitle').textContent = exercise.title;
+            renderExerciseSteps(exercise);
+        }
+
+        function renderExerciseSteps(exercise) {
+            const container = document.getElementById('stepsContainer'); container.innerHTML = '';
+            const wk = getSelectedWeekKey();
+            const weekData = JSON.parse(localStorage.getItem(wk) || '{}');
+            exerciseStepResponses = weekData.exerciseSteps || [];
+            const exerciseCompleted = weekData.exerciseCompleted || false;
+            const currentVisibleStep = weekData.currentVisibleStep || 0;
+
+            exercise.steps.forEach((step, index) => {
+                const stepDiv = document.createElement('div'); stepDiv.className = 'step';
+                if (index > 0) stepDiv.style.display = 'none';
+                let content = '<p class="step-label">' + step.replace(/\n/g, '<br>') + '</p>';
+
+                if (exercise.special === 'worry' && index === exercise.steps.length - 1) {
+                    content += '<button class="btn-secondary" style="margin-top:12px;" id="releaseExerciseBtn" onclick="releaseExerciseWorries(' + index + ')">Release it.</button>';
+                } else if (exercise.special === 'save_affirmation' && index === exercise.steps.length - 1) {
+                    content += '<textarea id="exerciseStep' + index + '" class="auto-grow" style="margin-top:12px;" placeholder="Your affirmation..."></textarea>';
+                    content += '<button class="btn-secondary btn-small" style="margin-top:12px;" onclick="saveExerciseAffirmation(' + index + ')">Save to Affirmation Log</button>';
+                } else {
+                    content += '<textarea id="exerciseStep' + index + '" class="auto-grow" style="margin-top:12px;" placeholder="Your response..."></textarea>';
+                }
+
+                if (index < exercise.steps.length - 1)
+                    content += '<button class="btn-primary btn-small" style="margin-top:12px;display:none;" id="continueBtn' + index + '" onclick="continueExerciseStep(' + index + ',' + exercise.steps.length + ')">Continue</button>';
+                else if (exercise.special !== 'worry')
+                    content += '<button class="btn-primary btn-small" style="margin-top:12px;display:none;" id="continueBtn' + index + '" onclick="completeExercise(' + exercise.steps.length + ')">Complete</button>';
+
+                stepDiv.innerHTML = content; container.appendChild(stepDiv);
+
+                const textarea = stepDiv.querySelector('#exerciseStep' + index);
+                if (textarea && exerciseStepResponses[index]) textarea.value = exerciseStepResponses[index];
+                if (textarea) {
+                    textarea.addEventListener('input', function() {
+                        exerciseStepResponses[index] = this.value;
+                        const cb = document.getElementById('continueBtn' + index);
+                        if (cb) cb.style.display = this.value.trim().length > 0 ? 'block' : 'none';
+                        saveWeeklyData();
+                    });
+                    if (textarea.value.trim().length > 0) { const cb = stepDiv.querySelector('#continueBtn' + index); if (cb) cb.style.display = 'block'; }
+                }
+            });
+
+            const steps = container.querySelectorAll('.step');
+            for (let i = 0; i <= Math.min(currentVisibleStep, steps.length - 1); i++) {
+                steps[i].style.display = 'block';
+                if (i < currentVisibleStep) {
+                    const ta = steps[i].querySelector('textarea'); if (ta) ta.disabled = true;
+                    const btn = steps[i].querySelector('.btn-primary.btn-small'); if (btn) btn.style.display = 'none';
+                }
+            }
+
+            if (exerciseCompleted) {
+                const closingDiv = document.createElement('div'); closingDiv.className = 'step-closing';
+                closingDiv.textContent = exercise.closing; container.appendChild(closingDiv);
+                container.querySelectorAll('textarea').forEach(ta => ta.disabled = true);
+                container.querySelectorAll('.btn-primary.btn-small').forEach(b => b.style.display = 'none');
+                container.querySelectorAll('.btn-secondary').forEach(b => b.style.display = 'none');
+            }
+        }
+
+        function continueExerciseStep(currentIndex, totalSteps) {
+            const ta = document.querySelector('#exerciseStep' + currentIndex);
+            if (ta) { exerciseStepResponses[currentIndex] = ta.value; ta.disabled = true; }
+            const btn = document.getElementById('continueBtn' + currentIndex); if (btn) btn.style.display = 'none';
+            const wk = getSelectedWeekKey();
+            const wd = JSON.parse(localStorage.getItem(wk) || '{}');
+            wd.currentVisibleStep = currentIndex + 1; wd.exerciseSteps = exerciseStepResponses;
+            localStorage.setItem(wk, JSON.stringify(wd));
+            const steps = document.querySelectorAll('.step');
+            if (steps[currentIndex + 1]) { steps[currentIndex + 1].style.display = 'block'; const next = document.querySelector('#exerciseStep' + (currentIndex + 1)); if (next) next.focus(); }
+        }
+
+        function completeExercise(totalSteps) {
+            const last = totalSteps - 1, ta = document.querySelector('#exerciseStep' + last);
+            if (ta) exerciseStepResponses[last] = ta.value;
+            const wk = getSelectedWeekKey(), wd = JSON.parse(localStorage.getItem(wk) || '{}');
+            wd.exerciseCompleted = true; wd.exerciseSteps = exerciseStepResponses;
+            localStorage.setItem(wk, JSON.stringify(wd)); saveWeeklyData();
+            const container = document.getElementById('stepsContainer');
+            const closingDiv = document.createElement('div'); closingDiv.className = 'step-closing';
+            closingDiv.textContent = EXERCISES[getSelectedExerciseIndex()].closing; container.appendChild(closingDiv);
+            container.querySelectorAll('textarea').forEach(t => t.disabled = true);
+            container.querySelectorAll('.btn-primary.btn-small').forEach(b => b.style.display = 'none');
+        }
+
+        function releaseExerciseWorries(stepIndex) {
+            const ta = document.querySelector('#exerciseStep' + (stepIndex - 1));
+            if (ta) { ta.classList.add('dissolving'); setTimeout(() => { ta.value = ''; ta.classList.remove('dissolving'); ta.style.opacity = '0'; }, 400); }
+            const btn = document.getElementById('releaseExerciseBtn'); if (btn) btn.style.display = 'none';
+            exerciseStepResponses[stepIndex - 1] = '';
+            const exercise = EXERCISES[getSelectedExerciseIndex()];
+            setTimeout(() => {
+                const container = document.getElementById('stepsContainer');
+                const closingDiv = document.createElement('div'); closingDiv.className = 'step-closing';
+                closingDiv.textContent = exercise.closing; container.appendChild(closingDiv);
+                const wk = getSelectedWeekKey(), wd = JSON.parse(localStorage.getItem(wk) || '{}');
+                wd.exerciseCompleted = true; wd.exerciseSteps = exerciseStepResponses;
+                localStorage.setItem(wk, JSON.stringify(wd));
+            }, 600);
+        }
+
+        function saveExerciseAffirmation(index) {
+            const ta = document.querySelector('#exerciseStep' + index);
+            if (ta && ta.value.trim()) { addToAffirmationLog(ta.value.trim()); showToast('Saved to affirmation log'); }
+        }
+
+        // ─── WEEKLY CHECK-IN ───
+        function renderWeeklyCheckIn() {
+            const wk = getSelectedWeekKey();
+            const data = JSON.parse(localStorage.getItem(wk) || '{}');
+
+            const selector = document.getElementById('morningPagesSelector'); selector.innerHTML = '';
+            for (let i = 0; i <= 7; i++) {
+                const btn = document.createElement('button'); btn.className = 'number-btn';
+                if (data.morningPagesDays === i) btn.classList.add('selected');
+                btn.textContent = i;
+                btn.addEventListener('click', function() {
+                    selector.querySelectorAll('.number-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    const mc = document.getElementById('morningPagesMissedContainer');
+                    if (i < 7) {
+                        mc.innerHTML = '<textarea id="morningPagesMissed" class="auto-grow" placeholder="What was going on those days..."></textarea>';
+                        if (data.morningPagesMissed) document.getElementById('morningPagesMissed').value = data.morningPagesMissed;
+                        document.getElementById('morningPagesMissed').addEventListener('input', saveWeeklyData);
+                    } else { mc.innerHTML = ''; }
+                    saveWeeklyData();
+                });
+                selector.appendChild(btn);
+            }
+
+            if (data.morningPagesDays !== null && data.morningPagesDays !== undefined && data.morningPagesDays < 7) {
+                const mc = document.getElementById('morningPagesMissedContainer');
+                mc.innerHTML = '<textarea id="morningPagesMissed" class="auto-grow" placeholder="What was going on those days..."></textarea>';
+                if (data.morningPagesMissed) document.getElementById('morningPagesMissed').value = data.morningPagesMissed;
+                document.getElementById('morningPagesMissed').addEventListener('input', saveWeeklyData);
+            }
+
+            const tc = document.getElementById('artistDateHappenedContainer'); tc.innerHTML = '';
+            ['Yes', 'No'].forEach(val => {
+                const btn = document.createElement('button'); btn.className = 'toggle-btn';
+                if (data.artistDateHappened === val.toLowerCase()) btn.classList.add('selected');
+                btn.textContent = val;
+                btn.addEventListener('click', function() {
+                    tc.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    const wc = document.getElementById('artistDateWhatContainer');
+                    if (val === 'Yes') {
+                        wc.innerHTML = '<textarea id="artistDateCheckInWhat" class="auto-grow" placeholder="What was it?"></textarea>';
+                        if (data.artistDateCheckInWhat) document.getElementById('artistDateCheckInWhat').value = data.artistDateCheckInWhat;
+                        document.getElementById('artistDateCheckInWhat').addEventListener('input', saveWeeklyData);
+                    } else { wc.innerHTML = ''; }
+                    saveWeeklyData();
+                });
+                tc.appendChild(btn);
+            });
+
+            if (data.artistDateHappened === 'yes') {
+                const wc = document.getElementById('artistDateWhatContainer');
+                wc.innerHTML = '<textarea id="artistDateCheckInWhat" class="auto-grow" placeholder="What was it?"></textarea>';
+                if (data.artistDateCheckInWhat) document.getElementById('artistDateCheckInWhat').value = data.artistDateCheckInWhat;
+                document.getElementById('artistDateCheckInWhat').addEventListener('input', saveWeeklyData);
+            }
+
+            document.getElementById('artistDateWhat').value = data.artistDateWhat || '';
+            document.getElementById('artistDateWhy').value = data.artistDateWhy || '';
+            document.getElementById('writingSurfaced').value = data.writingSurfaced || '';
+            document.getElementById('artistNeeds').value = data.artistNeeds || '';
+            updateArtistDateField2(); updateWeeklyButtonStates();
+        }
+
+        function updateArtistDateField2() { document.getElementById('artistDateField2').style.display = document.getElementById('artistDateWhat').value.trim().length > 0 ? 'block' : 'none'; }
+
+        function saveWeeklyData() {
+            const wk = getSelectedWeekKey();
+            const existing = JSON.parse(localStorage.getItem(wk) || '{}');
+            const mpBtn = document.querySelector('#morningPagesSelector .number-btn.selected');
+            const adBtn = document.querySelector('#artistDateHappenedContainer .toggle-btn.selected');
+            localStorage.setItem(wk, JSON.stringify({
+                artistDateWhat: document.getElementById('artistDateWhat').value,
+                artistDateWhy: document.getElementById('artistDateWhy').value,
+                writingSurfaced: document.getElementById('writingSurfaced').value,
+                artistNeeds: document.getElementById('artistNeeds').value,
+                morningPagesDays: mpBtn ? parseInt(mpBtn.textContent) : (existing.morningPagesDays !== undefined ? existing.morningPagesDays : null),
+                morningPagesMissed: document.getElementById('morningPagesMissed')?.value || existing.morningPagesMissed || '',
+                artistDateHappened: adBtn ? adBtn.textContent.toLowerCase() : (existing.artistDateHappened || null),
+                artistDateCheckInWhat: document.getElementById('artistDateCheckInWhat')?.value || existing.artistDateCheckInWhat || '',
+                exerciseSteps: exerciseStepResponses.length > 0 ? exerciseStepResponses : (existing.exerciseSteps || []),
+                exerciseCompleted: existing.exerciseCompleted || false,
+                currentVisibleStep: existing.currentVisibleStep || 0
+            }));
+            updateArtistDateField2(); updateWeeklyButtonStates();
+        }
+
+        function updateWeeklyButtonStates() {
+            const ok = document.getElementById('artistDateWhat').value.trim().length > 0 || exerciseStepResponses.some(r => r && r.trim().length > 0) || document.getElementById('writingSurfaced').value.trim().length > 0;
+            document.getElementById('sendWeeklyNotionBtn').style.display = ok ? 'inline-block' : 'none';
+        }
+
+        // ─── PROTECTION: AI BLURT REWRITER ───
+        async function rewriteBlurt() {
+            const blurt = document.getElementById('blurtInput').value.trim();
+            if (!blurt) { showToast('Write the harsh thought first'); return; }
+            const apiKey = getAnthropicKey();
+            if (!apiKey) { showToast('Set your Anthropic API key in Settings first'); return; }
+            const btn = document.getElementById('rewriteBtn'), result = document.getElementById('rewriteResult');
+            btn.disabled = true; btn.textContent = 'Rewriting...';
+            result.innerHTML = '<div class="rewrite-loading">Listening, rewriting...</div>'; result.classList.remove('hidden');
+            try {
+                const url = PROXY_URL + encodeURIComponent('https://api.anthropic.com/v1/messages');
+                const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+                    body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 300, messages: [{ role: 'user', content: 'You are helping a writer-director transform harsh inner-critic thoughts into affirmations inspired by Julia Cameron\'s The Artist\'s Way. Take this negative thought and rewrite it as a warm, specific, truthful affirmation. Do not be generic. Mirror the specific language and concerns of the original thought. Return ONLY the affirmation, nothing else. No quotes, no preamble.\n\nHarsh thought: "' + blurt.replace(/"/g, '\\"') + '"' }] })
+                });
+                if (!res.ok) throw new Error(await res.text());
+                const data = await res.json();
+                result.innerHTML = '<div class="rewrite-result"><p>' + data.content[0].text + '</p><div style="display:flex;gap:12px;flex-wrap:wrap;"><button class="btn-copy" onclick="copyRewrite()">Copy</button><button class="btn-copy" onclick="saveRewriteToLog()">Save to Affirmation Log</button></div></div>';
+            } catch (e) {
+                console.error('AI rewrite error:', e);
+                result.innerHTML = '<div class="rewrite-result" style="background:var(--warm);"><p style="color:var(--ink);font-family:DM Sans,sans-serif;font-size:14px;font-style:normal;">Could not connect. Check your API key in Settings, or try again.</p></div>';
+            }
+            btn.disabled = false; btn.textContent = 'Rewrite this';
+        }
+        function copyRewrite() { const t = document.querySelector('#rewriteResult .rewrite-result p')?.textContent; if (t) navigator.clipboard.writeText(t).then(() => showToast('Copied')); }
+        function saveRewriteToLog() { const t = document.querySelector('#rewriteResult .rewrite-result p')?.textContent; if (t) { addToAffirmationLog(t); showToast('Saved to affirmation log'); } }
+
+        // ─── WORRY DUMP ───
+        function startWorryDump() {
+            document.getElementById('worryDumpContainer').querySelector('.btn-primary').style.display = 'none';
+            document.getElementById('worryTimerDisplay').classList.remove('hidden');
+            document.getElementById('worryDumpArea').classList.remove('hidden');
+            document.getElementById('worryDumpArea').focus();
+            let remaining = 300;
+            updateTimerDisplay(remaining);
+            worryDumpTimer = setInterval(() => { remaining--; updateTimerDisplay(remaining); if (remaining <= 0) { clearInterval(worryDumpTimer); document.getElementById('releaseBtn').style.display = 'block'; } }, 1000);
+        }
+        function updateTimerDisplay(sec) { document.getElementById('worryTimerDisplay').textContent = Math.floor(sec / 60) + ':' + (sec % 60 < 10 ? '0' : '') + (sec % 60); }
+        function releaseWorries() {
+            const area = document.getElementById('worryDumpArea');
+            area.classList.add('dissolving');
+            setTimeout(() => {
+                area.value = ''; area.classList.remove('dissolving'); area.classList.add('hidden');
+                document.getElementById('releaseBtn').style.display = 'none';
+                document.getElementById('worryTimerDisplay').classList.add('hidden');
+                document.getElementById('worryReleaseMessage').classList.remove('hidden');
+                setTimeout(() => { document.getElementById('worryReleaseMessage').classList.add('hidden'); document.getElementById('worryDumpContainer').querySelector('.btn-primary').style.display = 'block'; }, 4000);
+            }, 500);
+        }
+
+        // ─── AFFIRMATION LOG ───
+        function addToAffirmationLog(text) {
+            const log = JSON.parse(localStorage.getItem('aw_affirmation_log') || '[]');
+            log.push({ text, date: new Date().toISOString() });
+            localStorage.setItem('aw_affirmation_log', JSON.stringify(log));
+            renderAffirmationsLog();
+        }
+        function renderAffirmationsLog() {
+            const log = JSON.parse(localStorage.getItem('aw_affirmation_log') || '[]');
+            const c = document.getElementById('affirmationsLogContainer');
+            if (!log.length) { c.innerHTML = '<p class="small-text">No affirmations received yet.</p>'; return; }
+            c.innerHTML = [...log].reverse().map(i => '<div class="aff-log-item"><div>' + i.text + '</div><div class="aff-log-date">' + new Date(i.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</div></div>').join('');
+        }
+        function copyAffirmationLog() {
+            const log = JSON.parse(localStorage.getItem('aw_affirmation_log') || '[]');
+            if (!log.length) return;
+            navigator.clipboard.writeText(log.map(i => '- ' + i.text).join('\n')).then(() => showToast('Copied'));
+        }
+
+        // ─── NOTION API ───
+        async function notionCreatePage(dbId, properties) {
+            const token = getNotionToken(); if (!token) { showToast('Set your Notion token in Settings first'); return false; }
+            try {
+                const res = await fetch(PROXY_URL + encodeURIComponent('https://api.notion.com/v1/pages'), { method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Notion-Version': '2022-06-28' }, body: JSON.stringify({ parent: { database_id: dbId }, properties }) });
+                return res.ok;
+            } catch (e) { console.error('Notion error:', e); return false; }
+        }
+        async function syncDailyToNotion() {
+            const dbId = localStorage.getItem('aw_notion_daily_db') || ''; if (!dbId) { showToast('Set Daily Database ID in Settings first'); return; }
+            const btn = document.getElementById('sendDailyNotionBtn'); btn.disabled = true; btn.textContent = 'Syncing...';
+            const dateStr = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+            const content = 'Prompt: ' + document.getElementById('morningPromptText').textContent + '\n\n' + document.getElementById('morningPageContent').value + '\n\nAffirmation: ' + document.getElementById('affirmationDisplay').textContent + '\n\nIntention: ' + document.getElementById('writingIntention').value;
+            const ok = await notionCreatePage(dbId, { Name: { title: [{ text: { content: 'Daily Open - ' + dateStr } }] }, details: { rich_text: [{ text: { content: content.substring(0, 2000) } }] } });
+            btn.disabled = false; btn.textContent = 'Sync to Notion'; showToast(ok ? 'Synced to Notion' : 'Sync failed -- check Settings');
+        }
+        async function syncWeeklyToNotion() {
+            const dbId = localStorage.getItem('aw_notion_weekly_db') || ''; if (!dbId) { showToast('Set Weekly Database ID in Settings first'); return; }
+            const btn = document.getElementById('sendWeeklyNotionBtn'); btn.disabled = true; btn.textContent = 'Syncing...';
+            const week = getWeekDates(selectedWeekOffset), wn = weekNumber(week.mid), exercise = EXERCISES[getSelectedExerciseIndex()];
+            let content = 'Exercise: ' + exercise.title + '\n';
+            exercise.steps.forEach((s, i) => { content += '\n' + s + '\n' + (exerciseStepResponses[i] || '(no response)') + '\n'; });
+            content += '\nArtist Date: ' + (document.getElementById('artistDateWhat').value || '(none)');
+            content += '\nSurfaced: ' + (document.getElementById('writingSurfaced').value || '(none)');
+            content += '\nArtist Needs: ' + (document.getElementById('artistNeeds').value || '(none)');
+            const ok = await notionCreatePage(dbId, { Name: { title: [{ text: { content: 'Week ' + (wn + 1) + ' - ' + fmtShort(week.start) + ' to ' + fmtShort(week.end) } }] }, details: { rich_text: [{ text: { content: content.substring(0, 2000) } }] } });
+            btn.disabled = false; btn.textContent = 'Sync to Notion'; showToast(ok ? 'Synced to Notion' : 'Sync failed -- check Settings');
+        }
+        async function testNotionConnection() {
+            const token = getNotionToken(); if (!token) { showToast('Enter your Notion token first'); return; }
+            const dbId = localStorage.getItem('aw_notion_daily_db') || localStorage.getItem('aw_notion_weekly_db') || '';
+            if (!dbId) { showToast('Enter at least one database ID first'); return; }
+            try {
+                const res = await fetch(PROXY_URL + encodeURIComponent('https://api.notion.com/v1/databases/' + dbId), { headers: { 'Authorization': 'Bearer ' + token, 'Notion-Version': '2022-06-28' } });
+                showToast(res.ok ? 'Connected -- Notion is ready' : (res.status === 401 ? 'Token is invalid' : 'Token works but cannot see database'));
+            } catch (e) { showToast('Connection failed -- check your network'); }
+        }
+
+        // ─── SETTINGS ───
+        function renderSettingsPage() {
+            document.getElementById('startDateInput').value = localStorage.getItem('aw_start_date') || dateKey(new Date());
+            document.getElementById('startDateInput').addEventListener('change', function() { localStorage.setItem('aw_start_date', this.value); initDates(); });
+            document.getElementById('notionTokenInput').value = localStorage.getItem('aw_notion_token') || '';
+            document.getElementById('notionTokenInput').addEventListener('input', function() { localStorage.setItem('aw_notion_token', this.value.trim()); });
+            document.getElementById('notionDailyDbInput').value = localStorage.getItem('aw_notion_daily_db') || '';
+            document.getElementById('notionDailyDbInput').addEventListener('input', function() { localStorage.setItem('aw_notion_daily_db', this.value.trim().replace(/-/g, '')); });
+            document.getElementById('notionWeeklyDbInput').value = localStorage.getItem('aw_notion_weekly_db') || '';
+            document.getElementById('notionWeeklyDbInput').addEventListener('input', function() { localStorage.setItem('aw_notion_weekly_db', this.value.trim().replace(/-/g, '')); });
+            document.getElementById('anthropicKeyInput').value = localStorage.getItem('aw_anthropic_key') || '';
+            document.getElementById('anthropicKeyInput').addEventListener('input', function() { localStorage.setItem('aw_anthropic_key', this.value.trim()); });
+        }
+
+        function exportData() {
+            const allData = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('aw_')) { try { allData[key] = JSON.parse(localStorage.getItem(key)); } catch { allData[key] = localStorage.getItem(key); } }
+            }
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' }));
+            a.download = 'artists-way-export-' + dateKey(new Date()) + '.json'; a.click();
+        }
+
+        // ─── NAVIGATION ───
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => { n.classList.remove('active'); if (n.getAttribute('onclick') && n.getAttribute('onclick').indexOf(pageId) !== -1) n.classList.add('active'); });
+            if (pageId === 'weeklyFillPage') renderWeeklyPage();
+        }
+
+        // ─── AUTO-GROW & INPUT SAVERS ───
+        function setupAutoGrow() { document.addEventListener('input', function(e) { if (e.target.classList && e.target.classList.contains('auto-grow')) { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; } }); }
+        function setupInputSavers() {
+            document.getElementById('morningPageContent').addEventListener('input', () => { saveDailyData(); updateDailyButtonStates(); checkCompletion(); });
+            document.getElementById('writingIntention').addEventListener('input', () => { saveDailyData(); updateDailyButtonStates(); checkCompletion(); });
+            document.getElementById('artistDateWhat').addEventListener('input', saveWeeklyData);
+            document.getElementById('artistDateWhy').addEventListener('input', saveWeeklyData);
+            document.getElementById('writingSurfaced').addEventListener('input', saveWeeklyData);
+            document.getElementById('artistNeeds').addEventListener('input', saveWeeklyData);
+        }
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
